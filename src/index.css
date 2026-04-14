@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-system-bg: #0a0a0c;
+  --color-system-panel: #15151a;
+  --color-neon-green: #00ff66;
+  --color-neon-orange: #ff6b00;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-purple: #8b5cf6;
+  --font-mono: "JetBrains Mono", "Roboto Mono", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-system-bg text-gray-300 font-sans selection:bg-neon-green selection:text-black;
+  }
+}
+
+.glitch-text {
+  text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+}
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 255, 102, 0.2);
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-panel {
+  @apply backdrop-blur-md border border-white/10 shadow-xl;
+}
